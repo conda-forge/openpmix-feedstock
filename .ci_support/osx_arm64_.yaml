@@ -3,7 +3,7 @@ MACOSX_SDK_VERSION:
 c_compiler:
 - clang
 c_compiler_version:
-- '21'
+- '22'
 c_stdlib:
 - macosx_deployment_target
 c_stdlib_version:
@@ -13,7 +13,7 @@ channel_sources:
 channel_targets:
 - conda-forge main
 libevent:
-- 2.1.12
+- 2.1.13
 libhwloc:
 - 2.15.0
 macos_machine:
