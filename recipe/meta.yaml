@@ -6,8 +6,12 @@ package:
   version: {{ version }}
 
 source:
-  url: https://github.com/openpmix/openpmix/archive/refs/tags/v{{ version }}.tar.gz
-  sha256: 3e60308e459ef4767f4ceebe711cf06b6ca5c20115e38a89d4289c4df482ed9c
+  - url: https://github.com/openpmix/openpmix/archive/refs/tags/v{{ version }}.tar.gz
+    sha256: 3e60308e459ef4767f4ceebe711cf06b6ca5c20115e38a89d4289c4df482ed9c
+
+  - folder: config/oac
+    git_url: https://github.com/open-mpi/oac.git
+    git_rev: 3064f7bd191b49a5a5554170ef7be4762246b5ee
 
 build:
   skip: true  # [win]
@@ -21,6 +25,8 @@ requirements:
   build:
     - {{ compiler('c') }}
     - {{ stdlib('c') }}
+    - automake
+    - libtool
     - make
     - flex
     - pkg-config

@@ -1,7 +1,8 @@
+#!/bin/bash
 set -ex
 
-# touch generated files to prevent unnecessary invocation of automake
-touch Makefile.in configure
+./autogen.pl
+autoreconf -vfi
 
 ./configure \
   --with-libevent=$PREFIX \
