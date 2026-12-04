@@ -23,6 +23,7 @@ build:
 # but don't run any build scripts themselves
 requirements:
   build:
+    - gnuconfig  # [unix]
     - {{ compiler('c') }}
     - {{ stdlib('c') }}
     - automake
