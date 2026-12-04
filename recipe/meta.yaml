@@ -15,7 +15,7 @@ source:
 
 build:
   skip: true  # [win]
-  number: 1
+  number: 2
 
 # one top-level build
 # outputs select which files to include
@@ -29,7 +29,7 @@ requirements:
     - libtool
     - make
     - flex
-    - pkg-config
+    - pkgconf
     - python 3.12
   host:
     - libevent
@@ -62,7 +62,7 @@ outputs:
         - {{ compiler('c') }}
         - {{ stdlib('c') }}
         - make
-        - pkg-config
+        - pkgconf
         - python 3.12
       host:
         - libevent
@@ -90,7 +90,7 @@ outputs:
         - {{ pin_subpackage('libpmix', exact=True) }}
     test:
       requires:
-        - pkg-config
+        - pkgconf
       commands:
         - test -f $PREFIX/include/pmix.h
         - test -d $PREFIX/include/pmix/src
